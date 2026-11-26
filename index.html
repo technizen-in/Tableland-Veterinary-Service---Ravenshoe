@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tableland Veterinary Service - Ravenshoe</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap');
+
+:root{
+    --green:#28745b;
+    --green-dark:#15503e;
+    --green-light:#e8f4ef;
+    --cream:#f8faf7;
+    --orange:#e89b50;
+    --dark:#17352c;
+    --text:#60716b;
+    --white:#fff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'DM Sans',sans-serif;
+    color:var(--dark);
+    background:var(--cream);
+    line-height:1.6;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+.container{
+    width:90%;
+    max-width:1180px;
+    margin:auto;
+}
+
+/* NAVIGATION */
+
+nav{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:20;
+    padding:22px 0;
+    color:#fff;
+}
+
+.nav-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-family:'Nunito',sans-serif;
+    font-weight:900;
+    font-size:22px;
+    line-height:1.05;
+}
+
+.logo span{
+    display:block;
+    font-family:'DM Sans',sans-serif;
+    font-size:10px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-top:5px;
+    opacity:.8;
+}
+
+.nav-links{
+    display:flex;
+    gap:28px;
+    align-items:center;
+}
+
+.nav-links a{
+    font-size:14px;
+    font-weight:600;
+}
+
+.nav-call{
+    padding:11px 20px;
+    background:#fff;
+    color:var(--green-dark);
+    border-radius:30px;
+}
+
+/* HERO */
+
+.hero{
+    min-height:710px;
+    display:flex;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+
+    background:
+        linear-gradient(90deg,
+        rgba(15,55,43,.93) 0%,
+        rgba(21,75,58,.82) 45%,
+        rgba(25,75,58,.32) 100%),
+        url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1800&q=85')
+        center/cover;
+}
+
+.hero-content{
+    max-width:670px;
+    padding-top:60px;
+    color:#fff;
+}
+
+.eyebrow{
+    text-transform:uppercase;
+    letter-spacing:3px;
+    font-size:12px;
+    font-weight:700;
+    color:#f4c27d;
+    margin-bottom:18px;
+}
+
+.hero h1{
+    font-family:'Nunito',sans-serif;
+    font-size:clamp(48px,7vw,78px);
+    line-height:1.03;
+    margin-bottom:22px;
+}
+
+.hero p{
+    max-width:600px;
+    font-size:18px;
+    color:rgba(255,255,255,.86);
+    margin-bottom:32px;
+}
+
+.buttons{
+    display:flex;
+    gap:13px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:14px 24px;
+    border-radius:6px;
+    font-size:14px;
+    font-weight:700;
+    transition:.25s;
+}
+
+.btn-primary{
+    background:var(--orange);
+    color:#fff;
+}
+
+.btn-primary:hover{
+    transform:translateY(-2px);
+    filter:brightness(.95);
+}
+
+.btn-white{
+    border:1px solid rgba(255,255,255,.65);
+    color:#fff;
+}
+
+.btn-white:hover{
+    background:#fff;
+    color:var(--green-dark);
+}
+
+/* QUICK INFO */
+
+.quick-info{
+    margin-top:-45px;
+    position:relative;
+    z-index:4;
+    background:#fff;
+    box-shadow:0 12px 35px rgba(20,60,45,.1);
+}
+
+.quick-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+}
+
+.quick-item{
+    padding:28px 24px;
+    text-align:center;
+    border-right:1px solid #e8eee9;
+}
+
+.quick-item:last-child{
+    border-right:none;
+}
+
+.quick-icon{
+    font-size:25px;
+    margin-bottom:7px;
+}
+
+.quick-item strong{
+    display:block;
+    font-size:17px;
+    color:var(--green-dark);
+}
+
+.quick-item span{
+    color:var(--text);
+    font-size:13px;
+}
+
+/* GENERAL */
+
+section{
+    padding:100px 0;
+}
+
+.label{
+    color:var(--green);
+    text-transform:uppercase;
+    letter-spacing:3px;
+    font-size:12px;
+    font-weight:800;
+    margin-bottom:12px;
+}
+
+.section-title{
+    font-family:'Nunito',sans-serif;
+    font-size:clamp(35px,5vw,54px);
+    line-height:1.08;
+    color:var(--green-dark);
+    margin-bottom:18px;
+}
+
+.section-text{
+    color:var(--text);
+    max-width:650px;
+}
+
+/* ABOUT */
+
+.about{
+    background:#fff;
+}
+
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:70px;
+    align-items:center;
+}
+
+.about-image{
+    min-height:510px;
+    border-radius:12px;
+
+    background:
+        linear-gradient(rgba(20,75,55,.08),rgba(20,75,55,.08)),
+        url('https://images.unsplash.com/photo-1558944351-c4b5b9f17f8f?auto=format&fit=crop&w=1000&q=85')
+        center/cover;
+}
+
+.about-content p{
+    color:var(--text);
+    margin:18px 0;
+}
+
+.points{
+    list-style:none;
+    margin:27px 0 30px;
+}
+
+.points li{
+    display:flex;
+    gap:11px;
+    align-items:center;
+    margin:12px 0;
+    color:var(--dark);
+    font-weight:600;
+}
+
+.points li::before{
+    content:"✓";
+    width:24px;
+    height:24px;
+    border-radius:50%;
+    background:var(--green-light);
+    color:var(--green);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+    font-weight:800;
+    flex-shrink:0;
+}
+
+/* SERVICES */
+
+.services{
+    background:var(--green-light);
+}
+
+.service-heading{
+    text-align:center;
+    margin-bottom:52px;
+}
+
+.service-heading .section-text{
+    margin:auto;
+}
+
+.service-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.service-card{
+    background:#fff;
+    padding:32px 28px;
+    border-radius:10px;
+    border:1px solid #dcebe4;
+    transition:.3s;
+}
+
+.service-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 18px 35px rgba(25,75,55,.1);
+}
+
+.service-icon{
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    background:#e5f3ed;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:27px;
+    margin-bottom:20px;
+}
+
+.service-card h3{
+    font-family:'Nunito',sans-serif;
+    font-size:22px;
+    color:var(--green-dark);
+    margin-bottom:9px;
+}
+
+.service-card p{
+    color:var(--text);
+    font-size:14px;
+}
+
+/* CARE SECTION */
+
+.care{
+    background:var(--green-dark);
+    color:#fff;
+}
+
+.care-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:65px;
+    align-items:center;
+}
+
+.care .section-title{
+    color:#fff;
+}
+
+.care p{
+    color:rgba(255,255,255,.75);
+    margin-bottom:24px;
+}
+
+.care-box{
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.15);
+    padding:35px;
+    border-radius:10px;
+}
+
+.care-box h3{
+    font-family:'Nunito',sans-serif;
+    font-size:27px;
+    margin-bottom:17px;
+}
+
+.care-list{
+    list-style:none;
+}
+
+.care-list li{
+    padding:13px 0;
+    border-bottom:1px solid rgba(255,255,255,.1);
+    color:rgba(255,255,255,.82);
+}
+
+.care-list li:last-child{
+    border-bottom:none;
+}
+
+/* CTA */
+
+.cta{
+    text-align:center;
+    background:
+        linear-gradient(rgba(248,250,247,.94),rgba(248,250,247,.94)),
+        url('https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=1600&q=80')
+        center/cover;
+}
+
+.cta .section-text{
+    margin:0 auto 28px;
+}
+
+/* TECHNIZEN */
+
+.technizen{
+    background:#f6efe4;
+    padding:90px 0;
+    border-top:1px solid #e7d9c6;
+    border-bottom:1px solid #e7d9c6;
+}
+
+.tech-card{
+    background:#fff;
+    border:1px solid #e1d3c0;
+    padding:55px;
+    box-shadow:0 18px 50px rgba(60,40,20,.08);
+    position:relative;
+    overflow:hidden;
+}
+
+.ribbon{
+    position:absolute;
+    top:24px;
+    right:-48px;
+    transform:rotate(38deg);
+    background:var(--green-dark);
+    color:#fff;
+    padding:8px 55px;
+    font-size:10px;
+    letter-spacing:2px;
+    font-weight:800;
+}
+
+.tech-grid{
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:60px;
+    align-items:center;
+}
+
+.tech-card h2{
+    font-family:'Nunito',sans-serif;
+    font-size:clamp(34px,5vw,54px);
+    line-height:1.07;
+    color:#254236;
+    margin-bottom:20px;
+}
+
+.tech-card h2 span{
+    color:#b77e3e;
+}
+
+.tech-card p{
+    color:#756b61;
+    margin-bottom:22px;
+}
+
+.price-box{
+    background:#f5eadb;
+    border-left:4px solid #c28b46;
+    padding:23px;
+    margin:25px 0;
+}
+
+.price-box small{
+    display:block;
+    color:#756b61;
+    font-size:12px;
+}
+
+.price{
+    font-size:34px;
+    font-weight:900;
+    color:#4b3020;
+}
+
+.price span{
+    font-size:14px;
+    font-weight:500;
+}
+
+.benefits{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:11px;
+    margin:25px 0;
+}
+
+.benefit{
+    color:#4b3020;
+    font-size:13px;
+    font-weight:600;
+}
+
+.benefit::before{
+    content:"✓";
+    color:#bd843e;
+    margin-right:7px;
+}
+
+.tech-side{
+    background:var(--green-dark);
+    color:#fff;
+    padding:40px;
+    border-radius:6px;
+}
+
+.tech-side h3{
+    font-family:'Nunito',sans-serif;
+    font-size:29px;
+    margin-bottom:17px;
+}
+
+.tech-side p{
+    color:rgba(255,255,255,.73);
+}
+
+.tech-phone{
+    display:block;
+    color:#f4c27d;
+    font-size:22px;
+    font-weight:800;
+    margin:20px 0;
+}
+
+/* CONTACT */
+
+.contact{
+    background:#fff;
+}
+
+.contact-heading{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.contact-grid{
+    display:grid;
+    grid-template-columns:.8fr 1.2fr;
+    gap:45px;
+}
+
+.contact-card{
+    padding:40px;
+    background:var(--cream);
+    border:1px solid #e3ebe6;
+    border-radius:10px;
+}
+
+.contact-card h3{
+    font-family:'Nunito',sans-serif;
+    font-size:29px;
+    color:var(--green-dark);
+    margin-bottom:25px;
+}
+
+.contact-row{
+    display:flex;
+    gap:14px;
+    margin:21px 0;
+}
+
+.contact-icon{
+    width:42px;
+    height:42px;
+    flex-shrink:0;
+    border-radius:50%;
+    background:#e2f1eb;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.contact-row strong{
+    display:block;
+    color:var(--green-dark);
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+.contact-row span,
+.contact-row a{
+    color:var(--text);
+    font-size:14px;
+}
+
+.map{
+    min-height:430px;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.map iframe{
+    width:100%;
+    height:100%;
+    min-height:430px;
+    border:0;
+}
+
+/* FOOTER */
+
+footer{
+    background:#122d25;
+    color:#fff;
+    padding-top:60px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr 1fr;
+    gap:50px;
+    padding-bottom:45px;
+}
+
+footer h3{
+    font-family:'Nunito',sans-serif;
+    font-size:25px;
+    margin-bottom:14px;
+}
+
+footer h4{
+    color:#f2c27c;
+    margin-bottom:15px;
+}
+
+footer p,
+footer li{
+    color:rgba(255,255,255,.62);
+    font-size:14px;
+}
+
+footer ul{
+    list-style:none;
+}
+
+footer li{
+    margin:8px 0;
+}
+
+.footer-bottom{
+    border-top:1px solid rgba(255,255,255,.12);
+    text-align:center;
+    padding:25px 10px;
+    color:rgba(255,255,255,.55);
+    font-size:13px;
+}
+
+.footer-bottom a{
+    color:#f0bd76;
+}
+
+/* WHATSAPP */
+
+.whatsapp{
+    position:fixed;
+    right:22px;
+    bottom:22px;
+    width:59px;
+    height:59px;
+    border-radius:50%;
+    background:#25d366;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:27px;
+    z-index:100;
+    box-shadow:0 8px 25px rgba(0,0,0,.25);
+}
+
+/* POPUP */
+
+.popup-overlay{
+    position:fixed;
+    inset:0;
+    z-index:999;
+    background:rgba(10,35,28,.72);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.popup{
+    width:100%;
+    max-width:540px;
+    background:#fff;
+    padding:42px;
+    text-align:center;
+    border-radius:10px;
+    box-shadow:0 30px 80px rgba(0,0,0,.3);
+}
+
+.popup-logo{
+    font-family:'Nunito',sans-serif;
+    font-weight:900;
+    font-size:27px;
+    color:var(--green-dark);
+    margin-bottom:15px;
+}
+
+.popup h2{
+    font-family:'Nunito',sans-serif;
+    font-size:30px;
+    color:var(--green-dark);
+    margin-bottom:12px;
+}
+
+.popup p{
+    color:var(--text);
+    font-size:14px;
+    margin-bottom:11px;
+}
+
+.popup strong{
+    color:var(--green-dark);
+}
+
+.popup-link{
+    display:inline-block;
+    color:#b47d3d;
+    font-weight:800;
+    margin:7px 0 18px;
+}
+
+.popup-button{
+    width:100%;
+    border:none;
+    cursor:pointer;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
+
+    .nav-links{
+        display:none;
+    }
+
+    .hero{
+        min-height:650px;
+    }
+
+    .hero h1{
+        font-size:51px;
+    }
+
+    .quick-grid{
+        grid-template-columns:1fr;
+    }
+
+    .quick-item{
+        border-right:none;
+        border-bottom:1px solid #e8eee9;
+    }
+
+    .quick-item:last-child{
+        border-bottom:none;
+    }
+
+    .about-grid,
+    .care-grid,
+    .tech-grid,
+    .contact-grid{
+        grid-template-columns:1fr;
+        gap:35px;
+    }
+
+    .about-image{
+        min-height:390px;
+    }
+
+    .service-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr;
+        gap:30px;
+    }
+}
+
+@media(max-width:560px){
+
+    section{
+        padding:70px 0;
+    }
+
+    .container{
+        width:92%;
+    }
+
+    .hero h1{
+        font-size:45px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+
+    .buttons .btn{
+        width:100%;
+    }
+
+    .service-grid{
+        grid-template-columns:1fr;
+    }
+
+    .tech-card{
+        padding:35px 24px;
+    }
+
+    .benefits{
+        grid-template-columns:1fr;
+    }
+
+    .tech-side{
+        padding:30px;
+    }
+
+    .popup{
+        padding:30px 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SAMPLE WEBSITE POPUP -->
+<div class="popup-overlay" id="popup">
+
+    <div class="popup">
+
+        <div class="popup-logo">
+            Technizen Solutions
+        </div>
+
+        <h2>Sample Website Concept</h2>
+
+        <p>
+            This website is a sample concept created for
+            <strong>Tableland Veterinary Service - Ravenshoe</strong>
+            by Technizen Solutions.
+        </p>
+
+        <p>
+            Want a website like this for your veterinary practice or business?
+            We can build a customised website around your brand.
+        </p>
+
+        <a href="https://technizen.com.au/promo"
+           target="_blank"
+           class="popup-link">
+            technizen.com.au
+        </a>
+
+        <p>
+            WhatsApp:
+            <strong>+61 3 4236 1236</strong>
+        </p>
+
+        <p style="font-size:12px;">
+            © 2026 Technizen Solutions. All rights reserved.
+        </p>
+
+        <button class="btn btn-primary popup-button"
+                onclick="closePopup()">
+            Continue to Website
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- NAVIGATION -->
+<nav>
+
+    <div class="container nav-inner">
+
+        <div class="logo">
+            Tableland Veterinary Service
+            <span>Ravenshoe</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+
+            <a href="tel:+61740977923"
+               class="nav-call">
+                Call Us
+            </a>
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- HERO -->
+<header class="hero">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                Veterinary Care · Ravenshoe
+            </div>
+
+            <h1>
+                Caring For Your Pets.<br>
+                Every Step Of The Way.
+            </h1>
+
+            <p>
+                Professional veterinary care with a focus on the health,
+                comfort and wellbeing of the animals who mean the most to you.
+            </p>
+
+            <div class="buttons">
+
+                <a href="tel:+61740977923"
+                   class="btn btn-primary">
+                    Call +61 7 4097 7923
+                </a>
+
+                <a href="#services"
+                   class="btn btn-white">
+                    Explore Our Services
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- QUICK INFORMATION -->
+<div class="container quick-info">
+
+    <div class="quick-grid">
+
+        <div class="quick-item">
+
+            <div class="quick-icon">🐾</div>
+
+            <strong>Veterinary Care</strong>
+
+            <span>
+                Professional animal care
+            </span>
+
+        </div>
+
+        <div class="quick-item">
+
+            <div class="quick-icon">❤️</div>
+
+            <strong>Pet Wellbeing</strong>
+
+            <span>
+                Health-focused support
+            </span>
+
+        </div>
+
+        <div class="quick-item">
+
+            <div class="quick-icon">📍</div>
+
+            <strong>Ravenshoe</strong>
+
+            <span>
+                2 Ascham St, QLD 4888
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ABOUT -->
+<section class="about" id="about">
+
+    <div class="container about-grid">
+
+        <div class="about-image"></div>
+
+        <div>
+
+            <div class="label">
+                About Our Service
+            </div>
+
+            <h2 class="section-title">
+                Trusted care for the animals you love.
+            </h2>
+
+            <p class="section-text">
+                Tableland Veterinary Service - Ravenshoe provides veterinary
+                care for pets and animals in the local community.
+            </p>
+
+            <p class="section-text">
+                We understand that your animals are part of your family.
+                Our approach is centred around professional care,
+                clear communication and helping you make informed decisions
+                about their health.
+            </p>
+
+            <ul class="points">
+
+                <li>Professional veterinary support</li>
+                <li>Animal health and wellbeing</li>
+                <li>Compassionate approach to pet care</li>
+                <li>Convenient Ravenshoe location</li>
+
+            </ul>
+
+            <a href="#contact"
+               class="btn btn-primary">
+                Contact Our Team
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICES -->
+<section class="services" id="services">
+
+    <div class="container">
+
+        <div class="service-heading">
+
+            <div class="label">
+                Veterinary Services
+            </div>
+
+            <h2 class="section-title">
+                Care when your animals need it.
+            </h2>
+
+            <p class="section-text">
+                Veterinary care is about more than treating illness.
+                Regular attention, prevention and early support can all
+                contribute to a healthier life for your animal.
+            </p>
+
+        </div>
+
+
+        <div class="service-grid">
+
+            <div class="service-card">
+
+                <div class="service-icon">🩺</div>
+
+                <h3>General Veterinary Care</h3>
+
+                <p>
+                    Professional veterinary assessment and support
+                    for your animal's everyday health needs.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">🐶</div>
+
+                <h3>Pet Health</h3>
+
+                <p>
+                    Helping you look after the health and wellbeing
+                    of your dogs, cats and companion animals.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">💉</div>
+
+                <h3>Preventive Care</h3>
+
+                <p>
+                    Support focused on keeping animals healthy and
+                    identifying potential concerns early.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">🔬</div>
+
+                <h3>Health Assessment</h3>
+
+                <p>
+                    Veterinary examination and assessment to better
+                    understand your animal's condition.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">❤️</div>
+
+                <h3>Ongoing Support</h3>
+
+                <p>
+                    Continued care and guidance to support your
+                    animal's health over time.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">🐾</div>
+
+                <h3>Animal Care</h3>
+
+                <p>
+                    A caring and professional approach to the individual
+                    needs of your animal.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CARE SECTION -->
+<section class="care">
+
+    <div class="container care-grid">
+
+        <div>
+
+            <div class="label" style="color:#f1bd78;">
+                Your Animal Matters
+            </div>
+
+            <h2 class="section-title">
+                Because every animal deserves good care.
+            </h2>
+
+            <p>
+                From routine health needs to unexpected concerns,
+                having access to veterinary support gives you confidence
+                when making decisions about your animal's wellbeing.
+            </p>
+
+            <a href="tel:+61740977923"
+               class="btn btn-primary">
+                Speak With Us
+            </a>
+
+        </div>
+
+
+        <div class="care-box">
+
+            <h3>
+                A caring approach
+            </h3>
+
+            <ul class="care-list">
+
+                <li>
+                    Professional veterinary attention
+                </li>
+
+                <li>
+                    Clear and practical guidance
+                </li>
+
+                <li>
+                    Focus on animal wellbeing
+                </li>
+
+                <li>
+                    Local Ravenshoe service
+                </li>
+
+                <li>
+                    Support for pet owners
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+<section class="cta">
+
+    <div class="container">
+
+        <div class="label">
+            Need Veterinary Care?
+        </div>
+
+        <h2 class="section-title">
+            Looking after your animal starts with good care.
+        </h2>
+
+        <p class="section-text">
+            Contact Tableland Veterinary Service - Ravenshoe
+            to discuss your animal's veterinary needs.
+        </p>
+
+        <div class="buttons"
+             style="justify-content:center;">
+
+            <a href="tel:+61740977923"
+               class="btn btn-primary">
+                Call +61 7 4097 7923
+            </a>
+
+            <a href="#contact"
+               class="btn"
+               style="background:var(--green-dark);color:#fff;">
+                Visit Us
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TECHNIZEN PROMOTIONAL SECTION -->
+<section class="technizen">
+
+    <div class="container">
+
+        <div class="tech-card">
+
+            <div class="ribbon">
+                WEBSITE OFFER
+            </div>
+
+            <div class="tech-grid">
+
+                <div>
+
+                    <div class="label">
+                        Technizen Solutions
+                    </div>
+
+                    <h2>
+                        LOVE THIS WEBSITE?<br>
+                        <span>
+                            We Can Build A Similar Or Even Better Website For You.
+                        </span>
+                    </h2>
+
+                    <p>
+                        Give your veterinary practice, clinic or local
+                        business a professional online presence designed
+                        around your brand and customers.
+                    </p>
+
+                    <div class="price-box">
+
+                        <small>
+                            Single Page Website
+                        </small>
+
+                        <div class="price">
+                            A$299
+                            <span>for the first year</span>
+                        </div>
+
+                        <small>
+                            Renewal 60% OFF
+                        </small>
+
+                    </div>
+
+
+                    <div class="benefits">
+
+                        <div class="benefit">
+                            Your own .com.au domain
+                        </div>
+
+                        <div class="benefit">
+                            Professional business identity
+                        </div>
+
+                        <div class="benefit">
+                            Mobile-friendly design
+                        </div>
+
+                        <div class="benefit">
+                            24×7 online presence
+                        </div>
+
+                        <div class="benefit">
+                            More customer enquiries
+                        </div>
+
+                        <div class="benefit">
+                            Booking & enquiry support
+                        </div>
+
+                        <div class="benefit">
+                            Better online visibility
+                        </div>
+
+                        <div class="benefit">
+                            Build customer trust
+                        </div>
+
+                    </div>
+
+
+                    <a href="https://technizen.com.au/promo"
+                       target="_blank"
+                       class="btn btn-primary">
+                        Get Your Website
+                    </a>
+
+                </div>
+
+
+                <div class="tech-side">
+
+                    <h3>
+                        Your Practice Deserves To Be Online.
+                    </h3>
+
+                    <p>
+                        A professional website helps customers discover
+                        your services, understand what you offer and
+                        contact you when they need support.
+                    </p>
+
+                    <span class="tech-phone">
+                        +61 3 4236 1236
+                    </span>
+
+                    <a href="https://wa.me/61342361236"
+                       target="_blank"
+                       class="btn btn-primary">
+                        WhatsApp Technizen
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+    <div class="container">
+
+        <div class="contact-heading">
+
+            <div class="label">
+                Contact & Location
+            </div>
+
+            <h2 class="section-title">
+                Find Tableland Veterinary Service.
+            </h2>
+
+        </div>
+
+
+        <div class="contact-grid">
+
+            <div class="contact-card">
+
+                <h3>
+                    Tableland Veterinary Service - Ravenshoe
+                </h3>
+
+
+                <div class="contact-row">
+
+                    <div class="contact-icon">
+                        📍
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Address
+                        </strong>
+
+                        <span>
+                            2 Ascham St,<br>
+                            Ravenshoe QLD 4888,<br>
+                            Australia
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="contact-row">
+
+                    <div class="contact-icon">
+                        ☎
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Phone
+                        </strong>
+
+                        <a href="tel:+61740977923">
+                            +61 7 4097 7923
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="contact-row">
+
+                    <div class="contact-icon">
+                        🐾
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Service
+                        </strong>
+
+                        <span>
+                            Veterinarian
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <br>
+
+                <a href="https://www.google.com/maps/place/Tableland+Veterinary+Service+-+Ravenshoe/@-17.6101982,145.4836817,17z"
+                   target="_blank"
+                   class="btn btn-primary">
+                    Open Google Maps
+                </a>
+
+            </div>
+
+
+            <div class="map">
+
+                <iframe
+                    src="https://www.google.com/maps?q=Tableland+Veterinary+Service+-+Ravenshoe,+2+Ascham+St,+Ravenshoe+QLD+4888,+Australia&output=embed"
+                    loading="lazy">
+                </iframe>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+
+                <h3>
+                    Tableland Veterinary Service
+                </h3>
+
+                <p>
+                    Professional veterinary care for animals
+                    and pets in Ravenshoe and the surrounding area.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h4>
+                    Visit
+                </h4>
+
+                <ul>
+                    <li>2 Ascham St</li>
+                    <li>Ravenshoe QLD 4888</li>
+                    <li>Queensland, Australia</li>
+                </ul>
+
+            </div>
+
+
+            <div>
+
+                <h4>
+                    Contact
+                </h4>
+
+                <ul>
+
+                    <li>
+                        <a href="tel:+61740977923">
+                            +61 7 4097 7923
+                        </a>
+                    </li>
+
+                    <li>
+                        Veterinarian
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom" id="v06g55">
+
+            This sample website was developed by
+            <a href="https://technizen.in/">
+                Technizen Solutions
+            </a>.
+
+            <br><br>
+
+            Want a website like this for your business?
+            Contact Technizen Solutions.
+
+            <br><br>
+
+            © 2026 Technizen Solutions · Sample Website Concept
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- TECHNIZEN WHATSAPP -->
+<a class="whatsapp"
+   href="https://wa.me/61342361236"
+   target="_blank"
+   aria-label="Contact Technizen Solutions on WhatsApp">
+    ☎
+</a>
+
+
+<script>
+
+function closePopup(){
+    document.getElementById("popup").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
